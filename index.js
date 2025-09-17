@@ -2,6 +2,7 @@
 import express from 'express';
 import bodyParser from 'body-parser';
 import mongoose from 'mongoose';
+import cors from 'cors';
 //import dotenv from 'dotenv';
 //dotenv.config();
 
@@ -9,6 +10,9 @@ import mongoose from 'mongoose';
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+app.use(cors({
+  origin: ['https://todolist-flax-tau.vercel.app']
+}));
 app.use(bodyParser.json());
 
 // MongoDB Atlas connection
